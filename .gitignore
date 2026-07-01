@@ -1,0 +1,23 @@
+# Секреты сборки — приватный ключ подписи манифеста НИКОГДА не коммитим
+tools/keys/manifest_ed25519
+tools/keys/*.key
+tools/config.local.json
+
+# Сборочные артефакты
+build/work/
+dist/
+*.spec.bak
+*.bak
+__pycache__/
+*.pyc
+
+# Рантайм / машинно-специфичное
+state/
+lists/list-auto.txt
+.claude/
+*.lnk
+
+# Готовые сборки (пересобираются через build/build.bat) — не держим в репо
+Zapret-GUI.zip
+Zapret-GUI-NEW.exe
+RKN-Setup.exe

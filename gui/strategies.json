@@ -1,0 +1,134 @@
+{
+  "_comment": "Стратегии обхода. Можно править вручную. Поля: name, dg, dgen, опц. dquic/ql7. Удаление/добавление ключа меняет список в GUI.",
+  "defaults": {
+    "dquic": "--lua-desync=fake:blob=quic_google:repeats=6",
+    "ql7": "--filter-l7=quic"
+  },
+  "recommended": "bc",
+  "priority": [
+    "bc",
+    "alt12",
+    "alt9",
+    "alt",
+    "alt11",
+    "alt4",
+    "alt10",
+    "autoalt3",
+    "simple",
+    "simplealt",
+    "simplealt2",
+    "alt3",
+    "general",
+    "alt2",
+    "alt6",
+    "alt7",
+    "alt8",
+    "auto",
+    "autoalt",
+    "autoalt2"
+  ],
+  "strategies": {
+    "bc": {
+      "name": "ALT12-v2",
+      "ql7": "",
+      "dquic": "--lua-desync=fake:blob=quic_google:repeats=11",
+      "dg": "--lua-desync=hostfakesplit:host=www.google.com:tcp_ts=-1000:ip_id=zero",
+      "dgen": "--lua-desync=fake:blob=blob_stun:tcp_ts=-1000:repeats=8 --lua-desync=fake:blob=tls_max:tcp_ts=-1000:repeats=8 --lua-desync=multisplit:pos=1:seqovl=664:seqovl_pattern=tls_max"
+    },
+    "alt12": {
+      "name": "ALT12",
+      "dg": "--lua-desync=hostfakesplit:host=www.google.com:tcp_ts=-1000",
+      "dgen": "--lua-desync=fake:blob=blob_stun:tcp_ts=-1000:repeats=8 --lua-desync=fake:blob=tls_max:tcp_ts=-1000:repeats=8 --lua-desync=multisplit:pos=1:seqovl=664:seqovl_pattern=tls_max"
+    },
+    "general": {
+      "name": "general",
+      "dg": "--lua-desync=multisplit:pos=1:seqovl=681:seqovl_pattern=tls_google",
+      "dgen": "--lua-desync=multisplit:pos=1:seqovl=568:seqovl_pattern=tls_4pda"
+    },
+    "alt": {
+      "name": "ALT",
+      "dg": "--lua-desync=fake:blob=tls_google:tcp_ts=-1000:repeats=6 --lua-desync=fakedsplit:pos=midsld:pattern=0x00:tcp_ts=-1000",
+      "dgen": "--lua-desync=fake:blob=blob_stun:tcp_ts=-1000:repeats=6 --lua-desync=fake:blob=tls_google:tcp_ts=-1000:repeats=6 --lua-desync=fakedsplit:pos=midsld:pattern=0x00:tcp_ts=-1000"
+    },
+    "alt2": {
+      "name": "ALT2",
+      "dg": "--lua-desync=multisplit:pos=2:seqovl=652:seqovl_pattern=tls_google",
+      "dgen": "--lua-desync=multisplit:pos=2:seqovl=652:seqovl_pattern=tls_google"
+    },
+    "alt3": {
+      "name": "ALT3",
+      "dg": "--lua-desync=fake:blob=tls_google:tcp_ts=-1000:tls_mod=rnd,dupsid,sni=www.google.com --lua-desync=hostfakesplit:host=www.google.com:tcp_ts=-1000",
+      "dgen": "--lua-desync=fake:blob=tls_4pda:tcp_ts=-1000:tls_mod=rnd,dupsid,sni=ya.ru --lua-desync=hostfakesplit:host=ya.ru:tcp_ts=-1000"
+    },
+    "alt4": {
+      "name": "ALT4",
+      "dg": "--lua-desync=fake:blob=tls_google:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up:repeats=6 --lua-desync=multisplit:pos=2",
+      "dgen": "--lua-desync=fake:blob=blob_stun:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up:repeats=6 --lua-desync=fake:blob=tls_google:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up:repeats=6 --lua-desync=multisplit:pos=2"
+    },
+    "alt6": {
+      "name": "ALT6",
+      "dg": "--lua-desync=multisplit:pos=1:seqovl=681:seqovl_pattern=tls_google",
+      "dgen": "--lua-desync=multisplit:pos=1:seqovl=681:seqovl_pattern=tls_google"
+    },
+    "alt7": {
+      "name": "ALT7",
+      "dg": "--lua-desync=multisplit:pos=2,sniext+1:seqovl=679:seqovl_pattern=tls_google",
+      "dgen": "--lua-desync=multisplit:pos=2,sniext+1:seqovl=679:seqovl_pattern=tls_google"
+    },
+    "alt8": {
+      "name": "ALT8",
+      "dg": "--lua-desync=fake:blob=fake_default_tls:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up:repeats=6",
+      "dgen": "--lua-desync=fake:blob=fake_default_tls:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up:repeats=6"
+    },
+    "alt9": {
+      "name": "ALT9",
+      "dg": "--lua-desync=hostfakesplit:host=www.google.com:tcp_ts=-1000:repeats=4",
+      "dgen": "--lua-desync=hostfakesplit:host=ozon.ru:tcp_ts=-1000:tcp_md5:repeats=4"
+    },
+    "alt10": {
+      "name": "ALT10",
+      "dg": "--lua-desync=fake:blob=tls_google:tcp_ts=-1000:repeats=6",
+      "dgen": "--lua-desync=fake:blob=blob_stun:tcp_ts=-1000:repeats=6 --lua-desync=fake:blob=tls_4pda:tcp_ts=-1000:repeats=6"
+    },
+    "alt11": {
+      "name": "ALT11",
+      "dg": "--lua-desync=fake:blob=tls_google:tcp_ts=-1000:repeats=8 --lua-desync=multisplit:pos=1:seqovl=681:seqovl_pattern=tls_google",
+      "dgen": "--lua-desync=fake:blob=blob_stun:tcp_ts=-1000:repeats=8 --lua-desync=fake:blob=tls_max:tcp_ts=-1000:repeats=8 --lua-desync=multisplit:pos=1:seqovl=664:seqovl_pattern=tls_max"
+    },
+    "auto": {
+      "name": "AUTO",
+      "dg": "--lua-desync=fake:blob=0x00000000:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up:repeats=11 --lua-desync=fake:blob=fake_default_tls:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up:tls_mod=rnd,dupsid,sni=www.google.com:repeats=11 --lua-desync=multidisorder:pos=1,midsld",
+      "dgen": "--lua-desync=fake:blob=0x00000000:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up:repeats=11 --lua-desync=fake:blob=fake_default_tls:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up:tls_mod=rnd,dupsid,sni=www.google.com:repeats=11 --lua-desync=multidisorder:pos=1,midsld"
+    },
+    "autoalt": {
+      "name": "AUTO-ALT",
+      "dg": "--lua-desync=fake:blob=fake_default_tls:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up:tls_mod=rnd,dupsid,sni=www.google.com:repeats=8 --lua-desync=fakedsplit:pos=1",
+      "dgen": "--lua-desync=fake:blob=fake_default_tls:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up:tls_mod=rnd,dupsid,sni=www.google.com:repeats=8 --lua-desync=fakedsplit:pos=1"
+    },
+    "autoalt2": {
+      "name": "AUTO-ALT2",
+      "dg": "--lua-desync=fake:blob=fake_default_tls:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up:tls_mod=rnd,dupsid,sni=www.google.com:repeats=8 --lua-desync=multisplit:pos=1:seqovl=681:seqovl_pattern=tls_google",
+      "dgen": "--lua-desync=fake:blob=fake_default_tls:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up:tls_mod=rnd,dupsid,sni=www.google.com:repeats=8 --lua-desync=multisplit:pos=1:seqovl=681:seqovl_pattern=tls_google"
+    },
+    "autoalt3": {
+      "name": "AUTO-ALT3",
+      "dg": "--lua-desync=fake:blob=fake_default_tls:tcp_ts=-1000:tls_mod=rnd,dupsid,sni=www.google.com:repeats=8 --lua-desync=multisplit:pos=1:seqovl=681:seqovl_pattern=tls_google",
+      "dgen": "--lua-desync=fake:blob=fake_default_tls:tcp_ts=-1000:tls_mod=rnd,dupsid,sni=www.google.com:repeats=8 --lua-desync=multisplit:pos=1:seqovl=681:seqovl_pattern=tls_google"
+    },
+    "simple": {
+      "name": "SIMPLE",
+      "dg": "--lua-desync=fake:blob=tls_google:tcp_ts=-1000:repeats=6",
+      "dgen": "--lua-desync=fake:blob=blob_stun:tcp_ts=-1000:repeats=6 --lua-desync=fake:blob=tls_google:tcp_ts=-1000:repeats=6"
+    },
+    "simplealt": {
+      "name": "SIMPLE-ALT",
+      "dg": "--lua-desync=fake:blob=tls_google:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up:repeats=6",
+      "dgen": "--lua-desync=fake:blob=blob_stun:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up:repeats=6 --lua-desync=fake:blob=tls_google:tcp_seq=-10000:tcp_ack=-66000:tcp_ts_up:repeats=6"
+    },
+    "simplealt2": {
+      "name": "SIMPLE-ALT2",
+      "dg": "--lua-desync=fake:blob=tls_google:tcp_ts=-1000:repeats=6",
+      "dgen": "--lua-desync=fake:blob=blob_stun:tcp_ts=-1000:repeats=6 --lua-desync=fake:blob=tls_max:tcp_ts=-1000:repeats=6"
+    }
+  }
+}

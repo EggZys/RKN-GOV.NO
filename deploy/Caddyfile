@@ -1,0 +1,16 @@
+# Caddy — авто-HTTPS раздача обновлений RKN GOV.NO.
+# Замени CHANGE_ME.example.com на свой домен (A-запись должна указывать на IP VPS).
+CHANGE_ME.example.com {
+    root * /srv/rkn/public
+    file_server
+    encode gzip zstd
+
+    # Манифест не кэшируем — новая версия видна сразу.
+    header /manifest.json*   Cache-Control "no-cache"
+    # Крупные файлы можно кэшировать (имена стабильны, содержимое сверяется по SHA256).
+    header /files/*          Cache-Control "public, max-age=86400"
+
+    log {
+        output file /var/log/caddy/rkn-access.log
+    }
+}
